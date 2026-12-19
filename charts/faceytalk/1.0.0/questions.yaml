@@ -1,123 +1,183 @@
 groups:
-  - name: "Facey Talk Database"
-    description: "Connect to external PostgreSQL on Martel Server"
-  - name: "Portal Authentication"
-    description: "Configure NextAuth and Initial Admin Credentials"
+  - name: "Database & Auth (Required)"
+    description: "Configure required PostgreSQL DATABASE_URL and NextAuth session secret"
+  - name: "Optional App Settings"
+    description: "Configure optional NextAuth URL, timezone, and extra environment variables"
   - name: "Container Settings"
-    description: "Configure Docker Image Settings"
+    description: "Configure GHCR image pull credentials if the repository is private"
   - name: "Network Configuration"
-    description: "Configure HTTP & WebSocket Port"
+    description: "Configure Web Port for Facey Talk Server"
+  - name: "Resources Configuration"
+    description: "Configure CPU and Memory limits for Facey Talk Server"
+
+portals:
+  web_portal:
+    protocols:
+      - "$kubernetes-resource_configmap_portal_protocol"
+    host:
+      - "$kubernetes-resource_configmap_portal_host"
+    ports:
+      - "$kubernetes-resource_configmap_portal_port"
+    path: "$kubernetes-resource_configmap_portal_path"
 
 questions:
-  - variable: faceytalk_db
-    group: "Facey Talk Database"
-    label: "Postgres Database Configuration"
+  - variable: faceytalkConfig
+    label: ""
+    group: "Database & Auth (Required)"
     schema:
       type: dict
       attrs:
-        - variable: host
-          label: "Database Host"
-          schema:
-            type: string
-            required: true
-        - variable: port
-          label: "Database Port"
-          schema:
-            type: int
-            required: true
-            default: 5432
-        - variable: username
-          label: "Database Username"
-          schema:
-            type: string
-            required: true
-        - variable: password
-          label: "Database Password"
+        - variable: databaseUrl
+          label: "Database URL (DATABASE_URL)"
+          description: "Full PostgreSQL connection string (e.g. postgresql://user:password@192.168.1.234:15432/faceytalk?schema=public)."
           schema:
             type: string
             required: true
             private: true
-        - variable: database
-          label: "Database Name"
+            default: ""
+        - variable: nextAuthSecret
+          label: "NextAuth Secret (NEXTAUTH_SECRET)"
+          description: "Long random secret key used to sign NextAuth JWT sessions (generate with: openssl rand -base64 32)."
           schema:
             type: string
             required: true
-            default: "faceytalk"
+            private: true
+            default: ""
 
-  - variable: faceytalk_auth
-    group: "Portal Authentication"
-    label: "NextAuth & Admin Configuration"
+  - variable: TZ
+    group: "Optional App Settings"
+    label: "Timezone"
+    schema:
+      type: string
+      default: Europe/London
+      required: true
+      $ref:
+        - definitions/timezone
+
+  - variable: faceytalkOptional
+    label: ""
+    group: "Optional App Settings"
     schema:
       type: dict
       attrs:
-        - variable: nextauth_secret
-          label: "NextAuth Secret"
-          description: "Random 32+ character secret used to sign portal sessions."
-          schema:
-            type: string
-            required: true
-            private: true
-        - variable: nextauth_url
-          label: "External Portal URL"
-          description: "URL used to access the Facey Talk admin portal (e.g. http://martel.local:30060 or https://faceytalk.yourdomain.uk)."
-          schema:
-            type: string
-            required: true
-            default: "http://localhost:3000"
-        - variable: admin_user
-          label: "Initial Admin Username"
+        - variable: nextAuthUrl
+          label: "NextAuth URL (NEXTAUTH_URL)"
+          description: "External URL where Facey Talk Server is accessed (e.g. http://192.168.1.234:30060 or https://faceytalk.yourdomain.uk)."
           schema:
             type: string
             required: false
-            default: "admin"
-        - variable: admin_password
-          label: "Initial Admin Password"
-          description: "Used on first boot when seeding the initial admin account."
-          schema:
-            type: string
-            required: false
-            private: true
-
-  - variable: imageSelector
-    group: "Container Settings"
-    label: "Image Pull Secrets (For Private Repo)"
-    schema:
-      type: dict
-      attrs:
-        - variable: pullSecrets
-          label: "Image Pull Secrets"
-          description: "If your GitHub package is private, provide the name of the Kubernetes secret created in TrueNAS for ghcr.io."
+            default: ""
+        - variable: additionalEnvs
+          label: "Additional Environment Variables"
+          description: "Configure any additional environment variables for Facey Talk Server (e.g. ADMIN_USER, ADMIN_PASSWORD)."
           schema:
             type: list
+            default: []
             items:
-              - variable: secretName
-                label: "Secret Name"
-                schema:
-                  type: string
-
-  - variable: service
-    group: "Network Configuration"
-    label: "Service Configuration"
-    schema:
-      type: dict
-      attrs:
-        - variable: main
-          label: "Main Service"
-          schema:
-            type: dict
-            attrs:
-              - variable: ports
-                label: "Ports"
+              - variable: env
+                label: "Environment Variable"
                 schema:
                   type: dict
                   attrs:
-                    - variable: main
-                      label: "Main Port (HTTP + WebSocket /ws)"
+                    - variable: name
+                      label: "Name"
                       schema:
-                        type: dict
-                        attrs:
-                          - variable: port
-                            label: "Web Port"
-                            schema:
-                              type: int
-                              default: 3000
+                        type: string
+                        required: true
+                    - variable: value
+                      label: "Value"
+                      schema:
+                        type: string
+                        required: true
+
+  - variable: faceytalkRegistry
+    label: "GHCR Image Pull Credentials"
+    group: "Container Settings"
+    schema:
+      type: dict
+      attrs:
+        - variable: enablePullSecret
+          label: "Enable Private GHCR Pull Secret"
+          description: "Enable this if ghcr.io/alaneje/faceytalk-server is private."
+          schema:
+            type: boolean
+            default: false
+        - variable: username
+          label: "GitHub Username"
+          schema:
+            type: string
+            required: true
+            show_if: [["enablePullSecret", "=", true]]
+            default: ""
+        - variable: password
+          label: "GitHub Personal Access Token (read:packages)"
+          schema:
+            type: string
+            required: true
+            private: true
+            show_if: [["enablePullSecret", "=", true]]
+            default: ""
+        - variable: email
+          label: "GitHub Email"
+          schema:
+            type: string
+            required: true
+            show_if: [["enablePullSecret", "=", true]]
+            default: "info@alaneje.uk"
+
+  - variable: faceytalkNetwork
+    label: ""
+    group: "Network Configuration"
+    schema:
+      type: dict
+      attrs:
+        - variable: webPort
+          label: "Web Port"
+          description: "NodePort exposed by TrueNAS SCALE for the Facey Talk Server Web UI & /ws WebSocket."
+          schema:
+            type: int
+            required: true
+            default: 30060
+            min: 9000
+            max: 65535
+
+  - variable: resources
+    label: ""
+    group: "Resources Configuration"
+    schema:
+      type: dict
+      attrs:
+        - variable: limits
+          label: "Limits"
+          schema:
+            type: dict
+            attrs:
+              - variable: cpu
+                label: "CPU"
+                description: "CPU limit for Facey Talk Server."
+                schema:
+                  type: string
+                  max_length: 6
+                  valid_chars: '^(0\.[1-9]|[1-9][0-9]*)(\.[0-9]|m?)$'
+                  valid_chars_error: |
+                    Valid CPU limit formats are</br>
+                    - Plain Integer - eg. 1</br>
+                    - Float - eg. 0.5</br>
+                    - Milicpu - eg. 500m
+                  default: "2000m"
+                  required: true
+              - variable: memory
+                label: "Memory"
+                description: "Memory limit for Facey Talk Server."
+                schema:
+                  type: string
+                  max_length: 12
+                  valid_chars: "^[1-9][0-9]*([EPTGMK]i?|e[0-9]+)?$"
+                  valid_chars_error: |
+                    Valid Memory limit formats are</br>
+                    - Suffixed with E/P/T/G/M/K - eg. 1G</br>
+                    - Suffixed with Ei/Pi/Ti/Gi/Mi/Ki - eg. 1Gi</br>
+                    - Plain Integer in bytes - eg. 1024</br>
+                    - Exponent - eg. 134e6
+                  default: "2Gi"
+                  required: true
