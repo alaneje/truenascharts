@@ -1,0 +1,259 @@
+{
+    "1.0.0": {
+        "healthy": true,
+        "supported": true,
+        "healthy_error": null,
+        "location": "/catalog/charts/faceytalk/1.0.0",
+        "last_update": "2026-12-19 22:00:43",
+        "required_features": [],
+        "human_version": "0.1.0_1.0.0",
+        "version": "1.0.0",
+        "chart_metadata": {
+            "name": "faceytalk",
+            "description": "Self-hosted FaceyTalk family video calling, shared drawing overlay, and admin portal server.",
+            "annotations": {
+                "title": "Facey Talk Server"
+            },
+            "type": "application",
+            "version": "1.0.0",
+            "apiVersion": "v2",
+            "appVersion": "0.1.0",
+            "kubeVersion": ">=1.16.0-0",
+            "maintainers": [
+                {
+                    "name": "alaneje",
+                    "url": "https://github.com/alaneje",
+                    "email": "info@alaneje.uk"
+                }
+            ],
+            "dependencies": [
+                {
+                    "name": "common",
+                    "repository": "file://../../../common",
+                    "version": "1.2.9"
+                }
+            ],
+            "home": "https://github.com/alaneje/Facey-Talk-Server",
+            "icon": "https://raw.githubusercontent.com/alaneje/Facey-Talk-Server/main/public/icon.svg",
+            "sources": [
+                "https://github.com/alaneje/Facey-Talk-Server"
+            ],
+            "keywords": [
+                "faceytalk",
+                "video",
+                "webrtc",
+                "family"
+            ]
+        },
+        "app_metadata": {
+            "runAsContext": [
+                {
+                    "userName": "apps",
+                    "groupName": "apps",
+                    "uid": 568,
+                    "gid": 568,
+                    "description": "Run as TrueNAS apps user"
+                }
+            ]
+        },
+        "schema": {
+            "groups": [
+                {
+                    "name": "Facey Talk Database",
+                    "description": "Connect to external PostgreSQL on Martel Server"
+                },
+                {
+                    "name": "Portal Authentication",
+                    "description": "Configure NextAuth and Initial Admin Credentials"
+                },
+                {
+                    "name": "Container Settings",
+                    "description": "Configure Docker Image Settings"
+                },
+                {
+                    "name": "Network Configuration",
+                    "description": "Configure HTTP & WebSocket Port"
+                }
+            ],
+            "questions": [
+                {
+                    "variable": "faceytalk_db",
+                    "group": "Facey Talk Database",
+                    "label": "Postgres Database Configuration",
+                    "schema": {
+                        "type": "dict",
+                        "attrs": [
+                            {
+                                "variable": "host",
+                                "label": "Database Host",
+                                "schema": {
+                                    "type": "string",
+                                    "required": true
+                                }
+                            },
+                            {
+                                "variable": "port",
+                                "label": "Database Port",
+                                "schema": {
+                                    "type": "int",
+                                    "required": true,
+                                    "default": 5432
+                                }
+                            },
+                            {
+                                "variable": "username",
+                                "label": "Database Username",
+                                "schema": {
+                                    "type": "string",
+                                    "required": true
+                                }
+                            },
+                            {
+                                "variable": "password",
+                                "label": "Database Password",
+                                "schema": {
+                                    "type": "string",
+                                    "required": true,
+                                    "private": true
+                                }
+                            },
+                            {
+                                "variable": "database",
+                                "label": "Database Name",
+                                "schema": {
+                                    "type": "string",
+                                    "required": true,
+                                    "default": "faceytalk"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "variable": "faceytalk_auth",
+                    "group": "Portal Authentication",
+                    "label": "NextAuth & Admin Configuration",
+                    "schema": {
+                        "type": "dict",
+                        "attrs": [
+                            {
+                                "variable": "nextauth_secret",
+                                "label": "NextAuth Secret",
+                                "description": "Random 32+ character secret used to sign portal sessions.",
+                                "schema": {
+                                    "type": "string",
+                                    "required": true,
+                                    "private": true
+                                }
+                            },
+                            {
+                                "variable": "nextauth_url",
+                                "label": "External Portal URL",
+                                "description": "URL used to access the Facey Talk admin portal (e.g. http://martel.local:30060 or https://faceytalk.yourdomain.uk).",
+                                "schema": {
+                                    "type": "string",
+                                    "required": true,
+                                    "default": "http://localhost:3000"
+                                }
+                            },
+                            {
+                                "variable": "admin_email",
+                                "label": "Initial Admin Username / Email",
+                                "schema": {
+                                    "type": "string",
+                                    "required": false,
+                                    "default": "admin@faceytalk.local"
+                                }
+                            },
+                            {
+                                "variable": "admin_password",
+                                "label": "Initial Admin Password",
+                                "description": "Used on first boot when seeding the initial admin account.",
+                                "schema": {
+                                    "type": "string",
+                                    "required": false,
+                                    "private": true
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "variable": "imageSelector",
+                    "group": "Container Settings",
+                    "label": "Image Pull Secrets (For Private Repo)",
+                    "schema": {
+                        "type": "dict",
+                        "attrs": [
+                            {
+                                "variable": "pullSecrets",
+                                "label": "Image Pull Secrets",
+                                "description": "If your GitHub package is private, provide the name of the Kubernetes secret created in TrueNAS for ghcr.io.",
+                                "schema": {
+                                    "type": "list",
+                                    "items": [
+                                        {
+                                            "variable": "secretName",
+                                            "label": "Secret Name",
+                                            "schema": {
+                                                "type": "string"
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "variable": "service",
+                    "group": "Network Configuration",
+                    "label": "Service Configuration",
+                    "schema": {
+                        "type": "dict",
+                        "attrs": [
+                            {
+                                "variable": "main",
+                                "label": "Main Service",
+                                "schema": {
+                                    "type": "dict",
+                                    "attrs": [
+                                        {
+                                            "variable": "ports",
+                                            "label": "Ports",
+                                            "schema": {
+                                                "type": "dict",
+                                                "attrs": [
+                                                    {
+                                                        "variable": "main",
+                                                        "label": "Main Port (HTTP + WebSocket /ws)",
+                                                        "schema": {
+                                                            "type": "dict",
+                                                            "attrs": [
+                                                                {
+                                                                    "variable": "port",
+                                                                    "label": "Web Port",
+                                                                    "schema": {
+                                                                        "type": "int",
+                                                                        "default": 3000
+                                                                    }
+                                                                }
+                                                            ]
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "app_readme": "<h1>Facey Talk Server</h1>\n<p>Self-hosted signaling, synchronized drawing canvas relay, and Admin Portal for the FaceyTalk Android app. Connects to an external PostgreSQL database on Martel Server.</p>",
+        "detailed_readme": "<h1>Facey Talk Server</h1>\n<p>Self-hosted signaling, synchronized drawing canvas relay, and Admin Portal for the FaceyTalk Android app. Connects to an external PostgreSQL database on Martel Server.</p>",
+        "changelog": null
+    }
+}

@@ -664,7 +664,7 @@
         "supported": true,
         "healthy_error": null,
         "location": "/catalog/community/adguard-home/1.0.61",
-        "last_update": "2026-11-20 08:43:52",
+        "last_update": "2026-11-20 08:43:53",
         "required_features": [
             "normalize/ixVolume"
         ],

@@ -4,7 +4,7 @@
         "supported": true,
         "healthy_error": null,
         "location": "/catalog/community/mariadb/1.0.2",
-        "last_update": "2026-11-29 08:56:09",
+        "last_update": "2026-11-29 08:56:10",
         "required_features": [],
         "human_version": "13.1.2_1.0.2",
         "version": "1.0.2",
