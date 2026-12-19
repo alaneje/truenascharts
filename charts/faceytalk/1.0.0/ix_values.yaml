@@ -1,0 +1,51 @@
+image:
+  pullPolicy: Always
+  repository: ghcr.io/alaneje/faceytalk-server
+  tag: latest
+imageSelector:
+  pullSecrets: []
+service:
+  main:
+    ports:
+      main:
+        port: 3000
+        targetPort: 3000
+faceytalk_db:
+  host: ''
+  port: 5432
+  username: ''
+  password: ''
+  database: 'faceytalk'
+faceytalk_auth:
+  nextauth_secret: ''
+  nextauth_url: 'http://localhost:3000'
+  admin_email: 'admin@faceytalk.local'
+  admin_password: ''
+resources:
+  limits:
+    cpu: 2000m
+    memory: 2Gi
+securityContext:
+  container:
+    runAsNonRoot: true
+    readOnlyRootFilesystem: false
+    runAsUser: 568
+    runAsGroup: 568
+  pod:
+    fsGroup: 568
+probes:
+  liveness:
+    enabled: true
+    type: http
+    path: /api/health
+    port: 3000
+  readiness:
+    enabled: true
+    type: http
+    path: /api/health
+    port: 3000
+  startup:
+    enabled: true
+    type: http
+    path: /api/health
+    port: 3000

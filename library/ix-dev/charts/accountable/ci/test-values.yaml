@@ -1,0 +1,11 @@
+accountableConfig:
+  databaseUrl: "postgresql://accountable:testpass@192.168.1.234:5432/accountable?schema=public"
+  nextAuthSecret: "test-nextauth-secret-value-at-least-32-chars"
+
+accountableOptional:
+  nextAuthUrl: "http://192.168.1.234:30035"
+  encryptionKey: ""
+  additionalEnvs: []
+
+accountableNetwork:
+  webPort: 30035

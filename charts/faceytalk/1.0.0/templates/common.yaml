@@ -1,0 +1,23 @@
+{{- include "ix.v1.common.loader.init" . -}}
+
+{{- if not (hasKey .Values "env") -}}
+  {{- $_ := set .Values "env" dict -}}
+{{- end -}}
+{{- if and .Values.faceytalk_db.host .Values.faceytalk_db.username .Values.faceytalk_db.password .Values.faceytalk_db.database -}}
+  {{- $dbUrl := printf "postgresql://%s:%s@%s:%v/%s?schema=public" .Values.faceytalk_db.username .Values.faceytalk_db.password .Values.faceytalk_db.host .Values.faceytalk_db.port .Values.faceytalk_db.database -}}
+  {{- $_ := set .Values.env "DATABASE_URL" $dbUrl -}}
+{{- end -}}
+{{- if .Values.faceytalk_auth.nextauth_secret -}}
+  {{- $_ := set .Values.env "NEXTAUTH_SECRET" .Values.faceytalk_auth.nextauth_secret -}}
+{{- end -}}
+{{- if .Values.faceytalk_auth.nextauth_url -}}
+  {{- $_ := set .Values.env "NEXTAUTH_URL" .Values.faceytalk_auth.nextauth_url -}}
+{{- end -}}
+{{- if .Values.faceytalk_auth.admin_email -}}
+  {{- $_ := set .Values.env "ADMIN_EMAIL" .Values.faceytalk_auth.admin_email -}}
+{{- end -}}
+{{- if .Values.faceytalk_auth.admin_password -}}
+  {{- $_ := set .Values.env "ADMIN_PASSWORD" .Values.faceytalk_auth.admin_password -}}
+{{- end -}}
+
+{{- include "ix.v1.common.loader.apply" . -}}

@@ -53,6 +53,26 @@ APPS = [
         },
     },
     {
+        "name": "faceytalk",
+        "train": "charts",
+        "check_ver": {
+            "type": "ghcr",
+            "package_owner": "alaneje",
+            "package_name": "faceytalk-server",
+            "anchor_tag": "latest",
+        },
+    },
+    {
+        "name": "accountable",
+        "train": "charts",
+        "check_ver": {
+            "type": "ghcr",
+            "package_owner": "alaneje",
+            "package_name": "accountable",
+            "anchor_tag": "latest",
+        },
+    },
+    {
         "name": "pgweb",
         "train": "community",
         "check_ver": {
