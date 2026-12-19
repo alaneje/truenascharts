@@ -1,0 +1,9 @@
+{{- include "ix.v1.common.loader.init" . -}}
+
+{{- $_ := mustMergeOverwrite .Values (include "faceytalk.secrets" $ | fromYaml) -}}
+{{- $_ := mustMergeOverwrite .Values (include "faceytalk.workload" $ | fromYaml) -}}
+{{- $_ := mustMergeOverwrite .Values (include "faceytalk.service" $ | fromYaml) -}}
+
+{{- include "faceytalk.portal" $ -}}
+
+{{- include "ix.v1.common.loader.apply" . -}}
