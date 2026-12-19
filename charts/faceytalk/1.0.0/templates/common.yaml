@@ -13,8 +13,8 @@
 {{- if .Values.faceytalk_auth.nextauth_url -}}
   {{- $_ := set .Values.env "NEXTAUTH_URL" .Values.faceytalk_auth.nextauth_url -}}
 {{- end -}}
-{{- if .Values.faceytalk_auth.admin_email -}}
-  {{- $_ := set .Values.env "ADMIN_EMAIL" .Values.faceytalk_auth.admin_email -}}
+{{- if .Values.faceytalk_auth.admin_user -}}
+  {{- $_ := set .Values.env "ADMIN_USER" .Values.faceytalk_auth.admin_user -}}
 {{- end -}}
 {{- if .Values.faceytalk_auth.admin_password -}}
   {{- $_ := set .Values.env "ADMIN_PASSWORD" .Values.faceytalk_auth.admin_password -}}

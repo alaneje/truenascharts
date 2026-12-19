@@ -64,12 +64,12 @@ questions:
             type: string
             required: true
             default: "http://localhost:3000"
-        - variable: admin_email
-          label: "Initial Admin Username / Email"
+        - variable: admin_user
+          label: "Initial Admin Username"
           schema:
             type: string
             required: false
-            default: "admin@faceytalk.local"
+            default: "admin"
         - variable: admin_password
           label: "Initial Admin Password"
           description: "Used on first boot when seeding the initial admin account."

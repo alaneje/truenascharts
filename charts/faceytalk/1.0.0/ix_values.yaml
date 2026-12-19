@@ -19,7 +19,7 @@ faceytalk_db:
 faceytalk_auth:
   nextauth_secret: ''
   nextauth_url: 'http://localhost:3000'
-  admin_email: 'admin@faceytalk.local'
+  admin_user: 'admin'
   admin_password: ''
 resources:
   limits:
