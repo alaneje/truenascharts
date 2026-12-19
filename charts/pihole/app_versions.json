@@ -6,9 +6,9 @@
         "location": "/catalog/charts/pihole/2.0.19",
         "last_update": "2026-11-12 08:30:14",
         "required_features": [
-            "normalize/ixVolume",
             "definitions/timezone",
-            "normalize/acl"
+            "normalize/acl",
+            "normalize/ixVolume"
         ],
         "human_version": "2026.11.0_2.0.19",
         "version": "2.0.19",
@@ -1511,9 +1511,9 @@
         "location": "/catalog/charts/pihole/2.0.18",
         "last_update": "2026-10-31 07:09:19",
         "required_features": [
-            "normalize/ixVolume",
             "definitions/timezone",
-            "normalize/acl"
+            "normalize/acl",
+            "normalize/ixVolume"
         ],
         "human_version": "2026.10.1_2.0.18",
         "version": "2.0.18",
@@ -3016,9 +3016,9 @@
         "location": "/catalog/charts/pihole/2.0.17",
         "last_update": "2026-10-18 06:07:41",
         "required_features": [
-            "normalize/ixVolume",
             "definitions/timezone",
-            "normalize/acl"
+            "normalize/acl",
+            "normalize/ixVolume"
         ],
         "human_version": "2026.10.0_2.0.17",
         "version": "2.0.17",
@@ -4521,9 +4521,9 @@
         "location": "/catalog/charts/pihole/2.0.16",
         "last_update": "2026-10-14 06:18:29",
         "required_features": [
-            "normalize/ixVolume",
             "definitions/timezone",
-            "normalize/acl"
+            "normalize/acl",
+            "normalize/ixVolume"
         ],
         "human_version": "2026.09.0_2.0.16",
         "version": "2.0.16",
@@ -6026,9 +6026,9 @@
         "location": "/catalog/charts/pihole/2.0.15",
         "last_update": "2026-07-07 09:27:48",
         "required_features": [
-            "normalize/ixVolume",
             "definitions/timezone",
-            "normalize/acl"
+            "normalize/acl",
+            "normalize/ixVolume"
         ],
         "human_version": "2026.07.2_2.0.15",
         "version": "2.0.15",
@@ -7531,9 +7531,9 @@
         "location": "/catalog/charts/pihole/2.0.14",
         "last_update": "2024-08-27 15:07:53",
         "required_features": [
-            "normalize/ixVolume",
             "definitions/timezone",
-            "normalize/acl"
+            "normalize/acl",
+            "normalize/ixVolume"
         ],
         "human_version": "2024.07.0_2.0.14",
         "version": "2.0.14",
@@ -9036,8 +9036,8 @@
         "location": "/catalog/charts/pihole/1.0.25",
         "last_update": "2024-02-12 11:09:38",
         "required_features": [
-            "normalize/ixVolume",
-            "definitions/timezone"
+            "definitions/timezone",
+            "normalize/ixVolume"
         ],
         "human_version": "2023.11.0_1.0.25",
         "version": "1.0.25",
