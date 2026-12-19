@@ -4,7 +4,7 @@
         "supported": true,
         "healthy_error": null,
         "location": "/catalog/charts/faceytalk/1.0.0",
-        "last_update": "2026-12-19 22:00:43",
+        "last_update": "2026-12-19 23:16:59",
         "required_features": [],
         "human_version": "0.1.0_1.0.0",
         "version": "1.0.0",
@@ -157,12 +157,12 @@
                                 }
                             },
                             {
-                                "variable": "admin_email",
-                                "label": "Initial Admin Username / Email",
+                                "variable": "admin_user",
+                                "label": "Initial Admin Username",
                                 "schema": {
                                     "type": "string",
                                     "required": false,
-                                    "default": "admin@faceytalk.local"
+                                    "default": "admin"
                                 }
                             },
                             {

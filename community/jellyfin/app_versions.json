@@ -6,8 +6,8 @@
         "location": "/catalog/community/jellyfin/1.3.22",
         "last_update": "2026-10-27 06:28:37",
         "required_features": [
-            "definitions/timezone",
             "normalize/ixVolume",
+            "definitions/timezone",
             "normalize/acl",
             "definitions/gpuConfiguration"
         ],
@@ -1766,8 +1766,8 @@
         "location": "/catalog/community/jellyfin/1.3.21",
         "last_update": "2026-10-23 06:07:53",
         "required_features": [
-            "definitions/timezone",
             "normalize/ixVolume",
+            "definitions/timezone",
             "normalize/acl",
             "definitions/gpuConfiguration"
         ],
@@ -3526,8 +3526,8 @@
         "location": "/catalog/community/jellyfin/1.3.20",
         "last_update": "2026-10-14 06:18:28",
         "required_features": [
-            "definitions/timezone",
             "normalize/ixVolume",
+            "definitions/timezone",
             "normalize/acl",
             "definitions/gpuConfiguration"
         ],
@@ -5286,8 +5286,8 @@
         "location": "/catalog/community/jellyfin/1.3.19",
         "last_update": "2026-06-07 06:03:48",
         "required_features": [
-            "definitions/timezone",
             "normalize/ixVolume",
+            "definitions/timezone",
             "normalize/acl",
             "definitions/gpuConfiguration"
         ],
@@ -7046,8 +7046,8 @@
         "location": "/catalog/community/jellyfin/1.3.18",
         "last_update": "2026-05-25 06:02:01",
         "required_features": [
-            "definitions/timezone",
             "normalize/ixVolume",
+            "definitions/timezone",
             "normalize/acl",
             "definitions/gpuConfiguration"
         ],
@@ -8806,8 +8806,8 @@
         "location": "/catalog/community/jellyfin/1.3.17",
         "last_update": "2026-05-21 05:48:26",
         "required_features": [
-            "definitions/timezone",
             "normalize/ixVolume",
+            "definitions/timezone",
             "normalize/acl",
             "definitions/gpuConfiguration"
         ],
@@ -10566,8 +10566,8 @@
         "location": "/catalog/community/jellyfin/1.3.16",
         "last_update": "2026-04-06 04:27:21",
         "required_features": [
-            "definitions/timezone",
             "normalize/ixVolume",
+            "definitions/timezone",
             "normalize/acl",
             "definitions/gpuConfiguration"
         ],
@@ -12326,8 +12326,8 @@
         "location": "/catalog/community/jellyfin/1.3.15",
         "last_update": "2026-04-01 04:32:51",
         "required_features": [
-            "definitions/timezone",
             "normalize/ixVolume",
+            "definitions/timezone",
             "normalize/acl",
             "definitions/gpuConfiguration"
         ],
@@ -14086,8 +14086,8 @@
         "location": "/catalog/community/jellyfin/1.3.14",
         "last_update": "2026-01-19 03:26:19",
         "required_features": [
-            "definitions/timezone",
             "normalize/ixVolume",
+            "definitions/timezone",
             "normalize/acl",
             "definitions/gpuConfiguration"
         ],
@@ -15846,8 +15846,8 @@
         "location": "/catalog/community/jellyfin/1.3.13",
         "last_update": "2026-01-12 04:03:16",
         "required_features": [
-            "definitions/timezone",
             "normalize/ixVolume",
+            "definitions/timezone",
             "normalize/acl",
             "definitions/gpuConfiguration"
         ],
@@ -17606,8 +17606,8 @@
         "location": "/catalog/community/jellyfin/1.3.12",
         "last_update": "2025-02-18 12:27:19",
         "required_features": [
-            "definitions/timezone",
             "normalize/ixVolume",
+            "definitions/timezone",
             "normalize/acl",
             "definitions/gpuConfiguration"
         ],
