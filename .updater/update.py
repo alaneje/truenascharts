@@ -194,6 +194,7 @@ def check_version(app):
     remote_image_version = checker.get_latest_version(
         image=f"{app['check_ver']['package_owner']}/{app['check_ver']['package_name']}",
         label=app["check_ver"].get("anchor_tag", None),
+        version_matcher=app["check_ver"].get("version_matcher", None),
     )
 
     remote_tags, remote_digest = remote_image_version.tags, remote_image_version.digest

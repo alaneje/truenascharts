@@ -50,6 +50,7 @@ APPS = [
             "package_owner": "alaneje",
             "package_name": "pottytracker",
             "anchor_tag": "latest",
+            "version_matcher": [r"^sha-[0-9a-f]{7,}$"],
         },
     },
     {
@@ -60,6 +61,7 @@ APPS = [
             "package_owner": "alaneje",
             "package_name": "faceytalk-server",
             "anchor_tag": "latest",
+            "version_matcher": [r"^sha-[0-9a-f]{7,}$"],
         },
     },
     {
@@ -70,6 +72,7 @@ APPS = [
             "package_owner": "alaneje",
             "package_name": "accountable",
             "anchor_tag": "latest",
+            "version_matcher": [r"^sha-[0-9a-f]{7,}$"],
         },
     },
     {
