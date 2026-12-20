@@ -1,0 +1,27 @@
+name: accountable
+description: Personal & partner monthly budgeting, Starling Bank Spaces planning,
+  and debt paydown tracker.
+annotations:
+  title: Accountable
+type: application
+version: 1.0.1
+apiVersion: v2
+appVersion: sha-e67aa63
+kubeVersion: '>=1.16.0-0'
+maintainers:
+- name: alaneje
+  url: https://github.com/alaneje
+  email: info@alaneje.uk
+dependencies:
+- name: common
+  repository: file://../../../common
+  version: 1.2.9
+home: https://github.com/alaneje/Accountable
+icon: https://raw.githubusercontent.com/alaneje/Accountable/main/public/icon.svg
+sources:
+- https://github.com/alaneje/Accountable
+keywords:
+- finance
+- budget
+- starling
+- debt

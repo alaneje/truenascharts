@@ -1,0 +1,9 @@
+{{- include "ix.v1.common.loader.init" . -}}
+
+{{- $_ := mustMergeOverwrite .Values (include "accountable.secrets" $ | fromYaml) -}}
+{{- $_ := mustMergeOverwrite .Values (include "accountable.workload" $ | fromYaml) -}}
+{{- $_ := mustMergeOverwrite .Values (include "accountable.service" $ | fromYaml) -}}
+
+{{- include "accountable.portal" $ -}}
+
+{{- include "ix.v1.common.loader.apply" . -}}
