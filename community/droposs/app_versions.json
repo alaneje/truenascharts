@@ -6,8 +6,8 @@
         "location": "/catalog/community/droposs/1.0.3",
         "last_update": "2026-09-23 12:07:09",
         "required_features": [
-            "normalize/acl",
-            "normalize/ixVolume"
+            "normalize/ixVolume",
+            "normalize/acl"
         ],
         "human_version": "0.4.0-rc-5_1.0.3",
         "version": "1.0.3",
@@ -2023,8 +2023,8 @@
         "location": "/catalog/community/droposs/1.0.2",
         "last_update": "2026-09-22 18:01:27",
         "required_features": [
-            "normalize/acl",
-            "normalize/ixVolume"
+            "normalize/ixVolume",
+            "normalize/acl"
         ],
         "human_version": "0.4.0-rc-5_1.0.2",
         "version": "1.0.2",
@@ -4040,8 +4040,8 @@
         "location": "/catalog/community/droposs/1.0.1",
         "last_update": "2026-09-22 17:51:40",
         "required_features": [
-            "normalize/acl",
-            "normalize/ixVolume"
+            "normalize/ixVolume",
+            "normalize/acl"
         ],
         "human_version": "0.4.0-rc-5_1.0.1",
         "version": "1.0.1",
@@ -6057,8 +6057,8 @@
         "location": "/catalog/community/droposs/1.0.0",
         "last_update": "2026-09-22 17:51:40",
         "required_features": [
-            "normalize/acl",
-            "normalize/ixVolume"
+            "normalize/ixVolume",
+            "normalize/acl"
         ],
         "human_version": "0.4.0-rc-5_1.0.0",
         "version": "1.0.0",
