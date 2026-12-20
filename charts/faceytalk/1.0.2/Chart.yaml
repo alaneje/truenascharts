@@ -1,0 +1,27 @@
+name: faceytalk
+description: Self-hosted FaceyTalk family video calling, shared drawing overlay, and
+  admin portal server.
+annotations:
+  title: Facey Talk Server
+type: application
+version: 1.0.2
+apiVersion: v2
+appVersion: sha-b7c7e5b
+kubeVersion: '>=1.16.0-0'
+maintainers:
+- name: alaneje
+  url: https://github.com/alaneje
+  email: info@alaneje.uk
+dependencies:
+- name: common
+  repository: file://../../../common
+  version: 1.2.9
+home: https://github.com/alaneje/Facey-Talk-Server
+icon: https://raw.githubusercontent.com/alaneje/Facey-Talk-Server/main/public/icon.svg
+sources:
+- https://github.com/alaneje/Facey-Talk-Server
+keywords:
+- faceytalk
+- video
+- webrtc
+- family
