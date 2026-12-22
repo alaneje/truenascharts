@@ -1,4 +1,364 @@
 {
+    "1.0.2": {
+        "healthy": true,
+        "supported": true,
+        "healthy_error": null,
+        "location": "/catalog/charts/accountable/1.0.2",
+        "last_update": "2026-12-22 17:39:34",
+        "required_features": [
+            "definitions/timezone"
+        ],
+        "human_version": "sha-d6a0760_1.0.2",
+        "version": "1.0.2",
+        "chart_metadata": {
+            "name": "accountable",
+            "description": "Personal & partner monthly budgeting, Starling Bank Spaces planning, and debt paydown tracker.",
+            "annotations": {
+                "title": "Accountable"
+            },
+            "type": "application",
+            "version": "1.0.2",
+            "apiVersion": "v2",
+            "appVersion": "sha-d6a0760",
+            "kubeVersion": ">=1.16.0-0",
+            "maintainers": [
+                {
+                    "name": "alaneje",
+                    "url": "https://github.com/alaneje",
+                    "email": "info@alaneje.uk"
+                }
+            ],
+            "dependencies": [
+                {
+                    "name": "common",
+                    "repository": "file://../../../common",
+                    "version": "1.2.9"
+                }
+            ],
+            "home": "https://github.com/alaneje/Accountable",
+            "icon": "https://raw.githubusercontent.com/alaneje/Accountable/main/public/icon.svg",
+            "sources": [
+                "https://github.com/alaneje/Accountable"
+            ],
+            "keywords": [
+                "finance",
+                "budget",
+                "starling",
+                "debt"
+            ]
+        },
+        "app_metadata": {
+            "runAsContext": [
+                {
+                    "userName": "apps",
+                    "groupName": "apps",
+                    "uid": 568,
+                    "gid": 568,
+                    "description": "Run as apps user"
+                }
+            ]
+        },
+        "schema": {
+            "groups": [
+                {
+                    "name": "Database & Auth (Required)",
+                    "description": "Configure required PostgreSQL DATABASE_URL and NextAuth session secret"
+                },
+                {
+                    "name": "Optional App Settings",
+                    "description": "Configure optional NextAuth URL, Starling encryption key, timezone, and extra environment variables"
+                },
+                {
+                    "name": "Container Settings",
+                    "description": "Configure GHCR image pull credentials if the repository is private"
+                },
+                {
+                    "name": "Network Configuration",
+                    "description": "Configure Web Port for Accountable"
+                },
+                {
+                    "name": "Resources Configuration",
+                    "description": "Configure CPU and Memory limits for Accountable"
+                }
+            ],
+            "portals": {
+                "web_portal": {
+                    "protocols": [
+                        "$kubernetes-resource_configmap_portal_protocol"
+                    ],
+                    "host": [
+                        "$kubernetes-resource_configmap_portal_host"
+                    ],
+                    "ports": [
+                        "$kubernetes-resource_configmap_portal_port"
+                    ],
+                    "path": "$kubernetes-resource_configmap_portal_path"
+                }
+            },
+            "questions": [
+                {
+                    "variable": "accountableConfig",
+                    "label": "",
+                    "group": "Database & Auth (Required)",
+                    "schema": {
+                        "type": "dict",
+                        "attrs": [
+                            {
+                                "variable": "databaseUrl",
+                                "label": "Database URL (DATABASE_URL)",
+                                "description": "Full PostgreSQL connection string (e.g. postgresql://user:password@192.168.1.234:5432/accountable?schema=public).",
+                                "schema": {
+                                    "type": "string",
+                                    "required": true,
+                                    "private": true,
+                                    "default": ""
+                                }
+                            },
+                            {
+                                "variable": "nextAuthSecret",
+                                "label": "NextAuth Secret (NEXTAUTH_SECRET)",
+                                "description": "Long random secret key used to sign NextAuth JWT sessions (generate with: openssl rand -base64 32).",
+                                "schema": {
+                                    "type": "string",
+                                    "required": true,
+                                    "private": true,
+                                    "default": ""
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "variable": "TZ",
+                    "group": "Optional App Settings",
+                    "label": "Timezone",
+                    "schema": {
+                        "type": "string",
+                        "default": "America/Los_Angeles",
+                        "required": true,
+                        "$ref": [
+                            "definitions/timezone"
+                        ],
+                        "enum": [
+                            {
+                                "value": "Asia/Damascus",
+                                "description": "'Asia/Damascus' timezone"
+                            },
+                            {
+                                "value": "Asia/Saigon",
+                                "description": "'Asia/Saigon' timezone"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "variable": "accountableOptional",
+                    "label": "",
+                    "group": "Optional App Settings",
+                    "schema": {
+                        "type": "dict",
+                        "attrs": [
+                            {
+                                "variable": "nextAuthUrl",
+                                "label": "NextAuth URL (NEXTAUTH_URL)",
+                                "description": "External URL where Accountable is accessed (e.g. http://192.168.1.234:30035 or https://accountable.local).",
+                                "schema": {
+                                    "type": "string",
+                                    "required": false,
+                                    "default": ""
+                                }
+                            },
+                            {
+                                "variable": "encryptionKey",
+                                "label": "Starling Encryption Key (ACCOUNTABLE_ENCRYPTION_KEY)",
+                                "description": "Optional dedicated AES-256 key for encrypting Starling Personal Access Tokens (defaults to NEXTAUTH_SECRET if blank).",
+                                "schema": {
+                                    "type": "string",
+                                    "required": false,
+                                    "private": true,
+                                    "default": ""
+                                }
+                            },
+                            {
+                                "variable": "additionalEnvs",
+                                "label": "Additional Environment Variables",
+                                "description": "Configure any additional environment variables for Accountable.",
+                                "schema": {
+                                    "type": "list",
+                                    "default": [],
+                                    "items": [
+                                        {
+                                            "variable": "env",
+                                            "label": "Environment Variable",
+                                            "schema": {
+                                                "type": "dict",
+                                                "attrs": [
+                                                    {
+                                                        "variable": "name",
+                                                        "label": "Name",
+                                                        "schema": {
+                                                            "type": "string",
+                                                            "required": true
+                                                        }
+                                                    },
+                                                    {
+                                                        "variable": "value",
+                                                        "label": "Value",
+                                                        "schema": {
+                                                            "type": "string",
+                                                            "required": true
+                                                        }
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "variable": "accountableRegistry",
+                    "label": "GHCR Image Pull Credentials",
+                    "group": "Container Settings",
+                    "schema": {
+                        "type": "dict",
+                        "attrs": [
+                            {
+                                "variable": "enablePullSecret",
+                                "label": "Enable Private GHCR Pull Secret",
+                                "description": "Enable this if ghcr.io/alaneje/accountable is private.",
+                                "schema": {
+                                    "type": "boolean",
+                                    "default": false
+                                }
+                            },
+                            {
+                                "variable": "username",
+                                "label": "GitHub Username",
+                                "schema": {
+                                    "type": "string",
+                                    "required": true,
+                                    "show_if": [
+                                        [
+                                            "enablePullSecret",
+                                            "=",
+                                            true
+                                        ]
+                                    ],
+                                    "default": ""
+                                }
+                            },
+                            {
+                                "variable": "password",
+                                "label": "GitHub Personal Access Token (read:packages)",
+                                "schema": {
+                                    "type": "string",
+                                    "required": true,
+                                    "private": true,
+                                    "show_if": [
+                                        [
+                                            "enablePullSecret",
+                                            "=",
+                                            true
+                                        ]
+                                    ],
+                                    "default": ""
+                                }
+                            },
+                            {
+                                "variable": "email",
+                                "label": "GitHub Email",
+                                "schema": {
+                                    "type": "string",
+                                    "required": true,
+                                    "show_if": [
+                                        [
+                                            "enablePullSecret",
+                                            "=",
+                                            true
+                                        ]
+                                    ],
+                                    "default": "info@alaneje.uk"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "variable": "accountableNetwork",
+                    "label": "",
+                    "group": "Network Configuration",
+                    "schema": {
+                        "type": "dict",
+                        "attrs": [
+                            {
+                                "variable": "webPort",
+                                "label": "Web Port",
+                                "description": "NodePort exposed by TrueNAS SCALE for the Accountable Web UI.",
+                                "schema": {
+                                    "type": "int",
+                                    "required": true,
+                                    "default": 30035,
+                                    "min": 9000,
+                                    "max": 65535
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "variable": "resources",
+                    "label": "",
+                    "group": "Resources Configuration",
+                    "schema": {
+                        "type": "dict",
+                        "attrs": [
+                            {
+                                "variable": "limits",
+                                "label": "Limits",
+                                "schema": {
+                                    "type": "dict",
+                                    "attrs": [
+                                        {
+                                            "variable": "cpu",
+                                            "label": "CPU",
+                                            "description": "CPU limit for Accountable.",
+                                            "schema": {
+                                                "type": "string",
+                                                "max_length": 6,
+                                                "valid_chars": "^(0\\.[1-9]|[1-9][0-9]*)(\\.[0-9]|m?)$",
+                                                "valid_chars_error": "Valid CPU limit formats are</br>\n- Plain Integer - eg. 1</br>\n- Float - eg. 0.5</br>\n- Milicpu - eg. 500m\n",
+                                                "default": "2000m",
+                                                "required": true
+                                            }
+                                        },
+                                        {
+                                            "variable": "memory",
+                                            "label": "Memory",
+                                            "description": "Memory limit for Accountable.",
+                                            "schema": {
+                                                "type": "string",
+                                                "max_length": 12,
+                                                "valid_chars": "^[1-9][0-9]*([EPTGMK]i?|e[0-9]+)?$",
+                                                "valid_chars_error": "Valid Memory limit formats are</br>\n- Suffixed with E/P/T/G/M/K - eg. 1G</br>\n- Suffixed with Ei/Pi/Ti/Gi/Mi/Ki - eg. 1Gi</br>\n- Plain Integer in bytes - eg. 1024</br>\n- Exponent - eg. 134e6\n",
+                                                "default": "2Gi",
+                                                "required": true
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "app_readme": "<h1>Accountable</h1>\n<p>Personal &amp; partner monthly budgeting, Starling Bank Spaces planning, and debt paydown tracker built with Next.js, Material-UI, NextAuth, and PostgreSQL (Prisma).</p>",
+        "detailed_readme": "<h1>Accountable</h1>\n<p>Self-hosted personal &amp; partner monthly budgeting, Starling Bank Spaces planning, and debt paydown tracker running on TrueNAS SCALE and connecting to an external PostgreSQL database via <code>DATABASE_URL</code>.</p>",
+        "changelog": null
+    },
     "1.0.1": {
         "healthy": true,
         "supported": true,
